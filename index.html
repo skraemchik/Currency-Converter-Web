@@ -12,7 +12,7 @@
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="#top"><span class="brand-mark">↗</span><span>курс<span class="brand-period">.</span></span></a>
-      <nav><a class="active" href="#convert">Конвертер</a><a href="#rates">Курсы</a><a href="#about">О проекте</a></nav>
+      <nav><a class="active" href="#convert">Конвертер</a><a href="#history">График</a><a href="#rates">Курсы</a><a href="#about">О проекте</a></nav>
       <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">☾</button>
     </header>
     <main id="top">
@@ -23,6 +23,19 @@
         <div class="rate-line"><span id="rateText">Получаем актуальный курс…</span><span id="rateDate"></span></div>
         <div class="actions"><button id="convertButton" class="convert-button">Конвертировать <span>↗</span></button><button id="copyButton" class="copy-button">Копировать результат</button></div>
         <p class="status" id="status" role="status" aria-live="polite"></p>
+      </section>
+      <section class="history-section" id="history">
+        <div class="section-title history-heading">
+          <div><p class="eyebrow">ИСТОРИЯ КУРСА</p><h2>Как менялась валютная пара</h2></div>
+          <div class="history-controls" role="group" aria-label="Период графика">
+            <button class="range-button" data-range="30" type="button">30 дней</button>
+            <button class="range-button active" data-range="90" type="button">90 дней</button>
+            <button class="range-button" data-range="365" type="button">1 год</button>
+          </div>
+        </div>
+        <div class="history-meta"><span id="chartPair">USD → KGS</span><span id="chartChange">Загружаем динамику…</span></div>
+        <div class="history-chart-wrap"><canvas id="rateChart" role="img" aria-label="График исторического курса выбранной пары"></canvas></div>
+        <p class="chart-status" id="chartStatus" role="status" aria-live="polite">Получаем исторические данные Frankfurter API…</p>
       </section>
       <section class="rates-section" id="rates"><div class="section-title"><div><p class="eyebrow">БЫСТРЫЕ ОРИЕНТИРЫ</p><h2>Популярные валюты</h2></div><span>Курс относительно сома</span></div><div class="rate-grid" id="rateGrid"><div class="loading">Загружаем курсы…</div></div></section>
       <section class="note" id="about"><span class="note-icon">i</span><p><b>Справочный курс</b><br>Данные помогают быстро оценить сумму. Банки и обменные пункты могут предлагать другие курсы.</p><span class="note-source">Данные: Frankfurter API</span></section>
